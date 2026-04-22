@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Product Locator — UI/UX Design</title>
+<link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Satoshi:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1a6b3c;
+    --green-mid: #2d9e5f;
+    --green-light: #4ecb7e;
+    --cream: #faf6ee;
+    --warm: #f5ede0;
+    --orange: #e8622a;
+    --yellow: #f4c542;
+    --dark: #0f1a10;
+    --text: #1c2b1d;
+    --muted: #6b7f6c;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Satoshi', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(250,246,238,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(26,107,60,0.12);
+  }
+  .nav-logo {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1.15rem; font-weight: 700;
+    color: var(--green);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .nav-logo span { font-size: 1.4rem; }
+  .nav-steps {
+    display: flex; gap: 6px;
+  }
+  .nav-step {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.78rem; font-weight: 500;
+    cursor: pointer;
+    border: 1.5px solid transparent;
+    transition: all .25s;
+    color: var(--muted);
+  }
+  .nav-step:hover, .nav-step.active {
+    background: var(--green); color: #fff;
+    border-color: var(--green);
+  }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: 120px 40px 80px;
+    position: relative;
+    overflow: hidden;
+    background: radial-gradient(ellipse 80% 60% at 50% 30%, rgba(78,203,126,0.12) 0%, transparent 70%),
+                var(--cream);
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--green);
+    color: #fff;
+    padding: 6px 18px;
+    border-radius: 30px;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 28px;
+    animation: fadeUp .7s both;
+  }
+
+  .hero-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 700;
+    line-height: 1.0;
+    color: var(--dark);
+    margin-bottom: 24px;
+    animation: fadeUp .7s .1s both;
+  }
+  .hero-title .accent { color: var(--green); }
+  .hero-title .line2 {
+    display: block;
+    -webkit-text-stroke: 2px var(--green);
+    color: transparent;
+  }
+
+  .hero-sub {
+    max-width: 560px;
+    font-size: 1.1rem; line-height: 1.7;
+    color: var(--muted);
+    margin-bottom: 50px;
+    animation: fadeUp .7s .2s both;
+  }
+
+  .hero-pills {
+    display: flex; flex-wrap: wrap; gap: 12px; justify-content: center;
+    margin-bottom: 60px;
+    animation: fadeUp .7s .3s both;
+  }
+  .pill {
+    padding: 10px 22px;
+    border-radius: 30px;
+    font-size: 0.88rem; font-weight: 500;
+    border: 1.5px solid var(--green);
+    color: var(--green);
+    cursor: pointer;
+    transition: all .2s;
+  }
+  .pill:hover { background: var(--green); color: #fff; }
+
+  .hero-flow {
+    display: flex; align-items: center; gap: 0;
+    flex-wrap: wrap; justify-content: center;
+    animation: fadeUp .7s .4s both;
+  }
+  .hf-step {
+    display: flex; flex-direction: column; align-items: center; gap: 8px;
+    padding: 18px 24px;
+    background: #fff;
+    border-radius: 16px;
+    border: 2px solid rgba(26,107,60,0.1);
+    min-width: 120px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+    transition: transform .2s, box-shadow .2s;
+    cursor: pointer;
+  }
+  .hf-step:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(26,107,60,0.15); }
+  .hf-step .ico { font-size: 1.8rem; }
+  .hf-step .label { font-size: 0.72rem; font-weight: 600; color: var(--green); text-transform: uppercase; letter-spacing: .05em; text-align: center; }
+  .hf-arrow {
+    font-size: 1.4rem; color: var(--green-mid);
+    padding: 0 6px;
+    opacity: 0.5;
+  }
+
+  /* ── SECTION WRAPPER ── */
+  .section {
+    padding: 100px 60px;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .sec-label {
+    display: inline-block;
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: .15em; text-transform: uppercase;
+    color: var(--orange);
+    margin-bottom: 14px;
+  }
+  .sec-title {
+    font-family: 'Clash Display', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 700;
+    line-height: 1.15;
+    color: var(--dark);
+    margin-bottom: 18px;
+  }
+  .sec-desc {
+    color: var(--muted);
+    line-height: 1.75;
+    max-width: 600px;
+    margin-bottom: 60px;
+  }
+
+  /* ── DIVIDER ── */
+  .wave-divider {
+    width: 100%; line-height: 0; overflow: hidden;
+  }
+  .wave-divider svg { display: block; }
+
+  /* ── FLOWCHART SECTION ── */
+  #flowchart { background: var(--warm); padding: 100px 0; }
+  #flowchart .inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+
+  .fc-header { text-align: center; margin-bottom: 70px; }
+
+  .flowchart-visual {
+    display: flex;
+    align-items: stretch;
+    gap: 0;
+    position: relative;
+    overflow-x: auto;
+    padding-bottom: 20px;
+  }
+
+  .fc-column {
+    flex: 1; min-width: 200px;
+    display: flex; flex-direction: column; align-items: center;
+    gap: 20px;
+  }
+
+  .fc-column-title {
+    font-size: 0.7rem; font-weight: 700;
+    letter-spacing: .12em; text-transform: uppercase;
+    padding: 10px 24px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    white-space: nowrap;
+  }
+  .fc-col-customer .fc-column-title { background: rgba(78,203,126,0.2); color: var(--green); }
+  .fc-col-system .fc-column-title { background: rgba(244,197,66,0.25); color: #8a6200; }
+  .fc-col-results .fc-column-title { background: rgba(232,98,42,0.15); color: var(--orange); }
+
+  .fc-node {
+    width: 160px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.78rem; font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+    position: relative;
+    cursor: pointer;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .fc-node:hover { transform: scale(1.04); }
+
+  .fc-oval {
+    border-radius: 50px;
+    padding: 10px 20px;
+  }
+  .fc-diamond {
+    width: 130px; height: 80px;
+    transform: rotate(45deg);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .fc-diamond span {
+    transform: rotate(-45deg);
+    display: block;
+    font-size: 0.72rem;
+    line-height: 1.3;
+    font-weight: 600;
+  }
+
+  .fc-start { background: var(--green); color: #fff; box-shadow: 0 4px 16px rgba(26,107,60,0.3); }
+  .fc-process { background: #fff; color: var(--text); border: 2px solid rgba(26,107,60,0.2); box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+  .fc-system { background: #fffbe6; color: #6b4c00; border: 2px solid rgba(244,197,66,0.4); }
+  .fc-decision { background: #fffbe6; color: #6b4c00; border: 2px solid rgba(244,197,66,0.5); }
+  .fc-result { background: #fff5f0; color: #7a2800; border: 2px solid rgba(232,98,42,0.25); }
+  .fc-end { background: #ffe0e0; color: #8a0000; border: 2px solid rgba(200,0,0,0.25); }
+
+  .fc-arrow-down {
+    width: 2px; height: 30px;
+    background: var(--green-mid);
+    position: relative;
+    opacity: 0.4;
+    margin: -6px 0;
+  }
+  .fc-arrow-down::after {
+    content: '';
+    position: absolute; bottom: -6px; left: -4px;
+    border: 5px solid transparent;
+    border-top-color: var(--green-mid);
+  }
+
+  /* Step connector arrows */
+  .fc-connector {
+    display: flex; align-items: center; justify-content: center;
+    min-width: 50px;
+    color: var(--green-mid);
+    font-size: 1.6rem;
+    opacity: 0.5;
+    padding-top: 80px;
+  }
+
+  /* ── INTERACTION SECTION ── */
+  #interaction { background: var(--cream); }
+
+  .steps-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 28px;
+    margin-top: 50px;
+  }
+
+  .step-card {
+    background: #fff;
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1.5px solid rgba(26,107,60,0.1);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.05);
+    transition: transform .25s, box-shadow .25s;
+    cursor: pointer;
+  }
+  .step-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 40px rgba(26,107,60,0.12);
+  }
+
+  .step-card-header {
+    padding: 24px 28px 20px;
+    display: flex; align-items: center; gap: 16px;
+    border-bottom: 1px solid rgba(0,0,0,0.06);
+  }
+  .step-num {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1rem; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .step-name {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1.1rem; font-weight: 600;
+    color: var(--dark);
+  }
+  .step-sub {
+    font-size: 0.78rem; color: var(--muted);
+    margin-top: 2px;
+  }
+
+  .step-card-body { padding: 24px 28px; }
+
+  .interaction-flow {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 18px;
+  }
+  .if-item {
+    padding: 5px 12px;
+    background: rgba(78,203,126,0.1);
+    color: var(--green);
+    border-radius: 20px;
+    font-size: 0.72rem; font-weight: 600;
+  }
+  .if-arrow { color: var(--muted); font-size: 0.85rem; display: flex; align-items: center; }
+
+  .desc-list { list-style: none; }
+  .desc-list li {
+    padding: 6px 0;
+    font-size: 0.85rem;
+    color: var(--text);
+    display: flex; align-items: flex-start; gap: 10px;
+    border-bottom: 1px solid rgba(0,0,0,0.04);
+  }
+  .desc-list li:last-child { border-bottom: none; }
+  .desc-list li::before {
+    content: '→';
+    color: var(--green);
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── UI SKETCH SECTION ── */
+  #uisketch { background: var(--dark); padding: 100px 0; }
+  #uisketch .inner { max-width: 1200px; margin: 0 auto; padding: 0 60px; }
+  #uisketch .sec-title { color: var(--cream); }
+  #uisketch .sec-label { color: var(--green-light); }
+  #uisketch .sec-desc { color: rgba(250,246,238,0.6); }
+
+  .phone-showcase {
+    display: flex;
+    gap: 30px;
+    align-items: flex-end;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 50px;
+  }
+
+  .phone-wrap {
+    display: flex; flex-direction: column; align-items: center; gap: 16px;
+    cursor: pointer;
+    transition: transform .3s;
+  }
+  .phone-wrap:hover { transform: translateY(-10px); }
+
+  .phone-label {
+    font-size: 0.72rem; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    color: var(--green-light);
+  }
+
+  .phone {
+    width: 200px;
+    border-radius: 32px;
+    border: 3px solid rgba(255,255,255,0.12);
+    background: #1a2520;
+    overflow: hidden;
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.1);
+    position: relative;
+  }
+
+  .phone-notch {
+    width: 80px; height: 22px;
+    background: #0f1a10;
+    border-radius: 0 0 16px 16px;
+    margin: 0 auto;
+    position: relative; z-index: 2;
+  }
+
+  .phone-screen {
+    padding: 8px 12px 20px;
+    min-height: 380px;
+    display: flex; flex-direction: column;
+  }
+
+  /* Screen 1 — Search */
+  .ps-search .ps-header {
+    text-align: center; padding: 10px 0 16px;
+    font-family: 'Clash Display', sans-serif;
+    color: var(--cream); font-size: 0.9rem; font-weight: 600;
+  }
+  .ps-search-box {
+    background: rgba(255,255,255,0.08);
+    border-radius: 12px;
+    padding: 12px 14px;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 14px;
+    border: 1.5px solid rgba(78,203,126,0.2);
+  }
+  .ps-search-icon { font-size: 0.9rem; }
+  .ps-search-text {
+    font-size: 0.7rem; color: rgba(255,255,255,0.5);
+    flex: 1;
+  }
+  .ps-location-box {
+    background: rgba(78,203,126,0.12);
+    border-radius: 10px;
+    padding: 10px 12px;
+    display: flex; align-items: center; gap: 8px;
+    margin-bottom: 18px;
+    border: 1px solid rgba(78,203,126,0.3);
+  }
+  .ps-loc-text { font-size: 0.65rem; color: var(--green-light); }
+  .ps-suggestions { }
+  .ps-sug-label { font-size: 0.6rem; color: rgba(255,255,255,0.3); margin-bottom: 8px; letter-spacing: .08em; text-transform: uppercase; }
+  .ps-sug-item {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 10px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-size: 0.68rem; color: rgba(255,255,255,0.7);
+  }
+  .ps-btn {
+    margin-top: auto;
+    background: var(--green);
+    color: #fff;
+    border-radius: 12px;
+    padding: 12px;
+    text-align: center;
+    font-size: 0.75rem; font-weight: 600;
+    letter-spacing: .05em;
+  }
+
+  /* Screen 2 — Results */
+  .ps-results .ps-header {
+    text-align: center; padding: 10px 0 14px;
+    font-family: 'Clash Display', sans-serif;
+    color: var(--cream); font-size: 0.9rem; font-weight: 600;
+  }
+  .ps-result-card {
+    background: rgba(255,255,255,0.06);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid rgba(255,255,255,0.08);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .ps-store-icon {
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    background: rgba(78,203,126,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .ps-store-info { flex: 1; }
+  .ps-store-name { font-size: 0.72rem; font-weight: 600; color: var(--cream); margin-bottom: 3px; }
+  .ps-store-meta { font-size: 0.6rem; color: rgba(255,255,255,0.4); }
+  .ps-store-price {
+    font-size: 0.8rem; font-weight: 700; color: var(--green-light);
+    text-align: right;
+  }
+  .ps-store-dist { font-size: 0.58rem; color: rgba(255,255,255,0.35); text-align: right; }
+
+  .ps-badge-available {
+    display: inline-block;
+    background: rgba(78,203,126,0.2);
+    color: var(--green-light);
+    border-radius: 6px;
+    font-size: 0.55rem; font-weight: 700;
+    padding: 2px 6px;
+    margin-top: 3px;
+    letter-spacing: .04em;
+  }
+
+  /* Screen 3 — Map/Directions */
+  .ps-map .ps-header {
+    text-align: center; padding: 10px 0 14px;
+    font-family: 'Clash Display', sans-serif;
+    color: var(--cream); font-size: 0.9rem; font-weight: 600;
+  }
+  .ps-map-area {
+    border-radius: 14px;
+    overflow: hidden;
+    height: 160px;
+    background: #1e3328;
+    position: relative;
+    margin-bottom: 14px;
+    border: 1px solid rgba(78,203,126,0.2);
+  }
+  .ps-map-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(78,203,126,0.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78,203,126,0.07) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+  .ps-map-roads {
+    position: absolute; inset: 0;
+  }
+  .ps-map-pin {
+    position: absolute;
+    font-size: 1.4rem;
+  }
+  .ps-map-pin-you { bottom: 40%; left: 30%; }
+  .ps-map-pin-store { top: 25%; right: 30%; }
+  .ps-route-line {
+    position: absolute;
+    width: 2px; height: 60px;
+    background: linear-gradient(var(--green-light), var(--green));
+    top: 35%; left: 38%;
+    transform: rotate(35deg);
+    opacity: 0.6;
+  }
+  .ps-eta {
+    background: rgba(78,203,126,0.1);
+    border-radius: 10px;
+    padding: 10px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid rgba(78,203,126,0.2);
+    margin-bottom: 14px;
+  }
+  .ps-eta-label { font-size: 0.62rem; color: rgba(255,255,255,0.4); }
+  .ps-eta-val { font-size: 0.88rem; font-weight: 700; color: var(--green-light); }
+
+  .phone-active {
+    transform: scale(1.06) translateY(-12px);
+  }
+  .phone-active .phone {
+    border-color: rgba(78,203,126,0.5);
+    box-shadow: 0 30px 60px rgba(0,0,0,0.5), 0 0 0 2px var(--green-light), inset 0 1px 0 rgba(255,255,255,0.1);
+  }
+
+  /* ── FEATURES ── */
+  #features { background: var(--warm); }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+    margin-top: 50px;
+  }
+  @media (max-width: 900px) { .features-grid { grid-template-columns: repeat(2,1fr); } }
+
+  .feature-card {
+    background: #fff;
+    border-radius: 20px;
+    padding: 30px 26px;
+    border: 1.5px solid rgba(0,0,0,0.06);
+    transition: transform .2s, box-shadow .2s;
+  }
+  .feature-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+  .feature-ico {
+    font-size: 2rem;
+    margin-bottom: 16px;
+    display: block;
+  }
+  .feature-name {
+    font-family: 'Clash Display', sans-serif;
+    font-size: 1rem; font-weight: 600;
+    margin-bottom: 10px;
+  }
+  .feature-desc {
+    font-size: 0.82rem; line-height: 1.65; color: var(--muted);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--dark);
+    color: rgba(250,246,238,0.5);
+    text-align: center;
+    padding: 40px 60px;
+    font-size: 0.82rem;
+  }
+  footer strong { color: var(--green-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity .7s, transform .7s;
+  }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* Tooltip */
+  .tooltip-wrap { position: relative; display: inline-block; }
+  .tooltip {
+    position: absolute; bottom: calc(100% + 10px); left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark); color: #fff;
+    padding: 8px 14px; border-radius: 10px;
+    font-size: 0.72rem; line-height: 1.5;
+    white-space: nowrap;
+    pointer-events: none;
+    opacity: 0; transition: opacity .2s;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    z-index: 50;
+  }
+  .tooltip::after {
+    content: '';
+    position: absolute; top: 100%; left: 50%; transform: translateX(-50%);
+    border: 5px solid transparent; border-top-color: var(--dark);
+  }
+  .tooltip-wrap:hover .tooltip { opacity: 1; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: var(--cream); }
+  ::-webkit-scrollbar-thumb { background: var(--green-mid); border-radius: 3px; }
+
+  /* Responsive */
+  @media (max-width: 768px) {
+    nav { padding: 16px 20px; }
+    .nav-steps { display: none; }
+    .section { padding: 80px 24px; }
+    #flowchart .inner, #uisketch .inner { padding: 0 24px; }
+    .features-grid { grid-template-columns: 1fr 1fr; }
+    .flowchart-visual { gap: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><span>🥦</span> FoodFinder</div>
+  <div class="nav-steps">
+    <div class="nav-step active" onclick="scrollTo('#hero')">Overview</div>
+    <div class="nav-step" onclick="scrollTo('#flowchart')">Flow Chart</div>
+    <div class="nav-step" onclick="scrollTo('#interaction')">Interaction</div>
+    <div class="nav-step" onclick="scrollTo('#uisketch')">UI Sketch</div>
+    <div class="nav-step" onclick="scrollTo('#features')">Features</div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-badge">🎓 Section 3 · Team A+ · Capstone Project</div>
+  <h1 class="hero-title">
+    <span class="accent">Food</span> Product<br>
+    <span class="line2">Locator</span>
+  </h1>
+  <p class="hero-sub">Find the right product at the right store — near you. Solving the everyday problem of not knowing <em>which supermarket sells what</em>.</p>
+
+  <div class="hero-pills">
+    <div class="pill">Quick Search</div>
+    <div class="pill">Nearby Stores</div>
+    <div class="pill">Compare Prices</div>
+    <div class="pill">Real-Time Info</div>
+  </div>
+
+  <!-- Main flow line -->
+  <div class="hero-flow">
+    <div class="hf-step tooltip-wrap" onclick="scrollTo('#interaction')">
+      <span class="ico">✏️</span>
+      <span class="label">Enter Name</span>
+      <div class="tooltip">User types the product name<br>e.g. shampoo, yogurt</div>
+    </div>
+    <div class="hf-arrow">→</div>
+    <div class="hf-step tooltip-wrap" onclick="scrollTo('#interaction')">
+      <span class="ico">📍</span>
+      <span class="label">Set Location</span>
+      <div class="tooltip">GPS or manual entry</div>
+    </div>
+    <div class="hf-arrow">→</div>
+    <div class="hf-step tooltip-wrap" onclick="scrollTo('#interaction')">
+      <span class="ico">🔍</span>
+      <span class="label">Search</span>
+      <div class="tooltip">App sends request to server</div>
+    </div>
+    <div class="hf-arrow">→</div>
+    <div class="hf-step tooltip-wrap" onclick="scrollTo('#interaction')">
+      <span class="ico">🏪</span>
+      <span class="label">Get Results</span>
+      <div class="tooltip">List of stores with price & stock</div>
+    </div>
+    <div class="hf-arrow">→</div>
+    <div class="hf-step tooltip-wrap" onclick="scrollTo('#uisketch')">
+      <span class="ico">🗺️</span>
+      <span class="label">Get Directions</span>
+      <div class="tooltip">Open map to selected store</div>
+    </div>
+  </div>
+</section>
+
+<!-- wave -->
+<div class="wave-divider">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#f5ede0" d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z"/>
+  </svg>
+</div>
+
+<!-- FLOWCHART SECTION -->
+<section id="flowchart">
+  <div class="inner">
+    <div class="fc-header reveal">
+      <div class="sec-label">01 — Flow Chart</div>
+      <h2 class="sec-title" style="color:var(--dark)">System Process Map</h2>
+      <p style="color:var(--muted);max-width:560px;margin:0 auto;line-height:1.7;font-size:0.95rem;">
+        Three lanes — Customer, System, Results — showing how a user request travels from tap to store visit.
+      </p>
+    </div>
+
+    <div class="flowchart-visual reveal">
+
+      <!-- CUSTOMER LANE -->
+      <div class="fc-column fc-col-customer">
+        <div class="fc-column-title">👤 Customer</div>
+
+        <div class="fc-node fc-oval fc-start tooltip-wrap">
+          START
+          <div class="tooltip">User opens the app</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-process tooltip-wrap">
+          ✏️ Enter Product Name<br><small style="opacity:.6">(e.g. shampoo, milk)</small>
+          <div class="tooltip">Text input field</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-process tooltip-wrap">
+          📍 Set Location<br><small style="opacity:.6">(GPS or manual)</small>
+          <div class="tooltip">Use current location or type address</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-process tooltip-wrap">
+          🔍 SEARCH<br><small style="opacity:.6">(App sends request)</small>
+          <div class="tooltip">App sends query to server</div>
+        </div>
+      </div>
+
+      <!-- CONNECTOR -->
+      <div class="fc-connector">→</div>
+
+      <!-- SYSTEM LANE -->
+      <div class="fc-column fc-col-system">
+        <div class="fc-column-title">⚙️ System</div>
+
+        <div style="height:200px"></div><!-- offset to align with search -->
+
+        <div class="fc-node fc-system tooltip-wrap">
+          🌐 Server Processes<br><small style="opacity:.7">Check availability,<br>price & distance</small>
+          <div class="tooltip">Backend query runs against product database</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-decision tooltip-wrap" style="background:#fffbe6;border-color:rgba(244,197,66,.6);">
+          ◇ Product<br>Available?
+          <div class="tooltip">Decision: YES → Results / NO → Suggest similar</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-system tooltip-wrap" style="background:#ffe8e0;border-color:rgba(232,98,42,.3)">
+          🔎 Not Found<br><small style="opacity:.7">Show similar product<br>suggestions</small>
+          <div class="tooltip">Fallback: fuzzy match alternatives</div>
+        </div>
+      </div>
+
+      <!-- YES CONNECTOR -->
+      <div class="fc-connector" style="padding-top:280px; color:var(--green-mid); font-weight:700">YES →</div>
+
+      <!-- RESULTS LANE -->
+      <div class="fc-column fc-col-results">
+        <div class="fc-column-title">📊 Results</div>
+
+        <div style="height:200px"></div>
+
+        <div class="fc-node fc-result tooltip-wrap">
+          🏪 Get Results<br><small style="opacity:.7">Availability · Price<br>Store details · Distance</small>
+          <div class="tooltip">Sorted list of supermarkets</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-result tooltip-wrap">
+          ⚖️ View & Compare<br><small style="opacity:.7">User picks best option</small>
+          <div class="tooltip">Sort by price or distance</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-result tooltip-wrap">
+          🗺️ Get Directions<br><small style="opacity:.7">Open map to store</small>
+          <div class="tooltip">Integrated map opens navigation</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-result tooltip-wrap">
+          🛒 Visit Store<br><small style="opacity:.7">Purchase product</small>
+          <div class="tooltip">End goal achieved</div>
+        </div>
+        <div class="fc-arrow-down"></div>
+
+        <div class="fc-node fc-oval fc-end">
+          ✅ END
+        </div>
+      </div>
+
+    </div><!-- /flowchart-visual -->
+  </div>
+</section>
+
+<!-- wave 2 -->
+<div class="wave-divider" style="background:var(--warm)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path fill="var(--cream)" d="M0,60 C360,0 1080,0 1440,60 L1440,0 L0,0 Z"/>
+  </svg>
+</div>
+
+<!-- INTERACTION SECTION -->
+<section id="interaction" class="section">
+  <div class="sec-label reveal">02 — Interaction Design</div>
+  <h2 class="sec-title reveal">Step-by-Step Interaction Flow</h2>
+  <p class="sec-desc reveal">Each step broken down into what the user does, what the system responds, and what the interface shows.</p>
+
+  <div class="steps-grid">
+
+    <!-- Step 1 -->
+    <div class="step-card reveal">
+      <div class="step-card-header">
+        <div class="step-num">1</div>
+        <div>
+          <div class="step-name">Enter Product Name</div>
+          <div class="step-sub">Search Input Screen</div>
+        </div>
+      </div>
+      <div class="step-card-body">
+        <div class="interaction-flow">
+          <div class="if-item">Open App</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Tap Search</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Type Product</div>
+        </div>
+        <ul class="desc-list">
+          <li>Search bar auto-focuses on open</li>
+          <li>Autocomplete suggests popular items</li>
+          <li>Recent searches shown below bar</li>
+          <li>Keyboard shows immediately (no extra tap)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Step 2 -->
+    <div class="step-card reveal">
+      <div class="step-card-header">
+        <div class="step-num" style="background:var(--orange)">2</div>
+        <div>
+          <div class="step-name">Set Location</div>
+          <div class="step-sub">Location Permission Screen</div>
+        </div>
+      </div>
+      <div class="step-card-body">
+        <div class="interaction-flow">
+          <div class="if-item">Allow GPS</div>
+          <div class="if-arrow">or</div>
+          <div class="if-item">Type Address</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Confirm</div>
+        </div>
+        <ul class="desc-list">
+          <li>One-tap "Use my location" button</li>
+          <li>Map preview shows detected location</li>
+          <li>Manual text entry with address suggestions</li>
+          <li>Radius selector (0.5 km – 10 km)</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Step 3 -->
+    <div class="step-card reveal">
+      <div class="step-card-header">
+        <div class="step-num" style="background:#2563eb">3</div>
+        <div>
+          <div class="step-name">Search</div>
+          <div class="step-sub">Loading / Processing</div>
+        </div>
+      </div>
+      <div class="step-card-body">
+        <div class="interaction-flow">
+          <div class="if-item">Tap Search</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Loading</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Results</div>
+        </div>
+        <ul class="desc-list">
+          <li>Animated progress bar while server queries</li>
+          <li>Skeleton placeholders prevent layout shift</li>
+          <li>Error state if no internet — retry button</li>
+          <li>Typical response under 2 seconds</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Step 4 -->
+    <div class="step-card reveal">
+      <div class="step-card-header">
+        <div class="step-num" style="background:#7c3aed">4</div>
+        <div>
+          <div class="step-name">Get Results</div>
+          <div class="step-sub">Results List Screen</div>
+        </div>
+      </div>
+      <div class="step-card-body">
+        <div class="interaction-flow">
+          <div class="if-item">View List</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Compare</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Select</div>
+        </div>
+        <ul class="desc-list">
+          <li>Cards show: store name, price, distance, stock</li>
+          <li>Sort toggle: Nearest / Cheapest / Best rated</li>
+          <li>Green badge = In Stock, Red = Low Stock</li>
+          <li>Tap card to expand — shows store hours</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Step 5 -->
+    <div class="step-card reveal" style="grid-column: span 2;">
+      <div class="step-card-header">
+        <div class="step-num" style="background:#059669">5</div>
+        <div>
+          <div class="step-name">Get Directions</div>
+          <div class="step-sub">Map & Navigation Screen</div>
+        </div>
+      </div>
+      <div class="step-card-body">
+        <div class="interaction-flow">
+          <div class="if-item">Tap "Navigate"</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Map Opens</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Route Shown</div>
+          <div class="if-arrow">→</div>
+          <div class="if-item">Visit Store</div>
+        </div>
+        <ul class="desc-list">
+          <li>In-app map with route drawn to selected store</li>
+          <li>ETA displayed prominently (e.g. "12 min · 2.3 km")</li>
+          <li>Option to open in Google Maps / 2GIS</li>
+          <li>Store arrival confirmed — option to mark product as found</li>
+          <li>Post-visit: user can rate product availability accuracy</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- UI SKETCH SECTION -->
+<section id="uisketch">
+  <div class="inner">
+    <div class="reveal">
+      <div class="sec-label">03 — UI Sketch</div>
+      <h2 class="sec-title">Screen Wireframes</h2>
+      <p class="sec-desc">Three key screens showing layout and component placement for the core user journey.</p>
+    </div>
+
+    <div class="phone-showcase">
+
+      <!-- Phone 1: Search -->
+      <div class="phone-wrap reveal" id="pw1">
+        <div class="phone-label">① Search Screen</div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen ps-search">
+            <div class="ps-header">🥦 FoodFinder</div>
+
+            <div class="ps-search-box">
+              <span class="ps-search-icon">🔍</span>
+              <span class="ps-search-text">Search product... (e.g. shampoo)</span>
+            </div>
+
+            <div class="ps-location-box">
+              <span>📍</span>
+              <span class="ps-loc-text">Using current location · Almaty</span>
+            </div>
+
+            <div class="ps-suggestions">
+              <div class="ps-sug-label">Recent searches</div>
+              <div class="ps-sug-item"><span>🥛</span> Milk 3.2%</div>
+              <div class="ps-sug-item"><span>🍞</span> Whole grain bread</div>
+              <div class="ps-sug-item"><span>🧴</span> Head & Shoulders</div>
+            </div>
+
+            <div class="ps-btn" style="margin-top:20px">SEARCH</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone 2: Results (center, bigger) -->
+      <div class="phone-wrap reveal phone-active" id="pw2" style="transform:scale(1.1) translateY(-16px)">
+        <div class="phone-label" style="color:#fff">② Results Screen</div>
+        <div class="phone" style="width:220px; border-color:rgba(78,203,126,0.5); box-shadow: 0 30px 60px rgba(0,0,0,0.6), 0 0 0 2px var(--green-light);">
+          <div class="phone-notch"></div>
+          <div class="phone-screen ps-results">
+            <div class="ps-header">Results for "Milk 3.2%"</div>
+
+            <div style="display:flex;gap:6px;margin-bottom:12px">
+              <div style="background:rgba(78,203,126,0.15);color:var(--green-light);border-radius:8px;padding:5px 10px;font-size:0.6rem;font-weight:600;border:1px solid rgba(78,203,126,0.3)">Nearest</div>
+              <div style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);border-radius:8px;padding:5px 10px;font-size:0.6rem;">Cheapest</div>
+              <div style="background:rgba(255,255,255,0.05);color:rgba(255,255,255,0.4);border-radius:8px;padding:5px 10px;font-size:0.6rem;">Rated</div>
+            </div>
+
+            <div class="ps-result-card" style="border-color:rgba(78,203,126,0.3)">
+              <div class="ps-store-icon">🏪</div>
+              <div class="ps-store-info">
+                <div class="ps-store-name">Magnum Express</div>
+                <div class="ps-store-meta">Dostyk Ave · Open now</div>
+                <div class="ps-badge-available">✓ IN STOCK</div>
+              </div>
+              <div>
+                <div class="ps-store-price">₸340</div>
+                <div class="ps-store-dist">0.8 km</div>
+              </div>
+            </div>
+
+            <div class="ps-result-card">
+              <div class="ps-store-icon">🏬</div>
+              <div class="ps-store-info">
+                <div class="ps-store-name">Small</div>
+                <div class="ps-store-meta">Abay Ave · Open now</div>
+                <div class="ps-badge-available" style="background:rgba(244,197,66,0.2);color:#f4c542">⚠ LOW STOCK</div>
+              </div>
+              <div>
+                <div class="ps-store-price">₸310</div>
+                <div class="ps-store-dist">1.4 km</div>
+              </div>
+            </div>
+
+            <div class="ps-result-card">
+              <div class="ps-store-icon">🏪</div>
+              <div class="ps-store-info">
+                <div class="ps-store-name">Green Market</div>
+                <div class="ps-store-meta">Al-Farabi · Open now</div>
+                <div class="ps-badge-available">✓ IN STOCK</div>
+              </div>
+              <div>
+                <div class="ps-store-price">₸355</div>
+                <div class="ps-store-dist">2.1 km</div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- Phone 3: Directions -->
+      <div class="phone-wrap reveal" id="pw3">
+        <div class="phone-label">③ Directions Screen</div>
+        <div class="phone">
+          <div class="phone-notch"></div>
+          <div class="phone-screen ps-map">
+            <div class="ps-header">Navigate to Magnum</div>
+
+            <div class="ps-map-area">
+              <div class="ps-map-grid"></div>
+              <!-- simple road lines drawn with CSS -->
+              <div style="position:absolute;left:0;top:50%;width:100%;height:2px;background:rgba(255,255,255,0.1)"></div>
+              <div style="position:absolute;top:0;left:40%;width:2px;height:100%;background:rgba(255,255,255,0.1)"></div>
+              <div style="position:absolute;top:0;left:70%;width:2px;height:100%;background:rgba(255,255,255,0.08)"></div>
+              <div style="position:absolute;left:0;top:30%;width:100%;height:2px;background:rgba(255,255,255,0.07)"></div>
+              <div class="ps-route-line"></div>
+              <div class="ps-map-pin ps-map-pin-you">📍</div>
+              <div class="ps-map-pin ps-map-pin-store">🏪</div>
+            </div>
+
+            <div class="ps-eta">
+              <div>
+                <div class="ps-eta-label">Estimated arrival</div>
+                <div class="ps-eta-val">12 min</div>
+              </div>
+              <div style="text-align:right">
+                <div class="ps-eta-label">Distance</div>
+                <div class="ps-eta-val">0.8 km</div>
+              </div>
+            </div>
+
+            <div class="ps-btn">OPEN IN MAPS</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<div class="wave-divider" style="background:var(--dark)">
+  <svg viewBox="0 0 1440 60" xmlns="http://www.w3.org/2000/svg">
+    <path fill="var(--warm)" d="M0,0 C360,60 1080,60 1440,0 L1440,60 L0,60 Z"/>
+  </svg>
+</div>
+<section id="features" class="section">
+  <div class="sec-label reveal">04 — Key Features</div>
+  <h2 class="sec-title reveal">What Makes It Work</h2>
+
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <span class="feature-ico">⚡</span>
+      <div class="feature-name">Quick Search</div>
+      <p class="feature-desc">Find any food product in seconds with smart autocomplete and category filters.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-ico">📍</span>
+      <div class="feature-name">Nearby Stores</div>
+      <p class="feature-desc">GPS-powered detection shows only supermarkets within your chosen radius.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-ico">💰</span>
+      <div class="feature-name">Compare Prices</div>
+      <p class="feature-desc">Side-by-side price comparison across all nearby stores so you always get the best deal.</p>
+    </div>
+    <div class="feature-card reveal">
+      <span class="feature-ico">🔴</span>
+      <div class="feature-name">Live Stock Info</div>
+      <p class="feature-desc">Real-time inventory data with In Stock / Low Stock / Out of Stock indicators.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>Food Product Locator</strong> · Freshmen Capstone Project · Section 3 (7W) · Team A+</p>
+  <p style="margin-top:8px">UI/UX Design Document — Interaction Design & UI Sketch</p>
+</footer>
+
+<script>
+  // Smooth scroll for nav
+  function scrollTo(id) {
+    document.querySelector(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  // Active nav highlight
+  const sections = ['hero','flowchart','interaction','uisketch','features'];
+  const navSteps = document.querySelectorAll('.nav-step');
+  window.addEventListener('scroll', () => {
+    let current = 'hero';
+    sections.forEach(id => {
+      const el = document.getElementById(id);
+      if (el && window.scrollY >= el.offsetTop - 120) current = id;
+    });
+    navSteps.forEach((s, i) => {
+      s.classList.toggle('active', i === sections.indexOf(current));
+    });
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        obs.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.12 });
+  reveals.forEach(r => obs.observe(r));
+
+  // Phone hover interaction
+  const phones = document.querySelectorAll('.phone-wrap');
+  phones.forEach(p => {
+    p.addEventListener('mouseenter', () => {
+      phones.forEach(pp => pp.querySelector('.phone').style.borderColor = '');
+    });
+  });
+</script>
+</body>
+</html>
